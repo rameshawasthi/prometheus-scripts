@@ -1,0 +1,15 @@
+name: Legacy monitoring script CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline Bash syntax checks
+        run: bash tests/test_shell_syntax.sh

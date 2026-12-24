@@ -30,11 +30,19 @@ flowchart LR
 
 The scripts assume privileged execution and modify system users, directories and services. The mail script overwrites a Postfix configuration. Alert routing and authentication must be configured separately; do not expose monitoring or mail services to untrusted networks.
 
+## Offline validation and architecture
+
+```bash
+bash tests/test_shell_syntax.sh
+```
+
+The [CI workflow](.github/workflows/ci.yml) runs the non-destructive syntax check. [Architecture and validation notes](docs/architecture.md) and [loopback-only configuration examples](examples/) provide a safe review path; none is an installer or a working deployment.
+
 ## Modernization opportunities
 
 - Parameterized, idempotent installation and verified downloads.
 - Explicit systemd reloads, configuration validation, error handling and rollback.
 - TLS, restricted network access, secret management and upgrade documentation.
-- Automated tests and example alert rules.
+- Runtime configuration validation, deployment integration tests and validated alert delivery.
 
 **Status:** Historical learning scripts. Modern compatibility and end-to-end operation have not been validated.
