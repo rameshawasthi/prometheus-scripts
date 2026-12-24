@@ -1,0 +1,5 @@
+# Intentionally no messaging integration; use for local configuration study.
+route:
+  receiver: local-review
+receivers:
+  - name: local-review

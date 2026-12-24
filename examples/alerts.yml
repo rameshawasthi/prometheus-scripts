@@ -1,0 +1,10 @@
+groups:
+  - name: host-availability
+    rules:
+      - alert: NodeExporterUnavailable
+        expr: up{job="node_exporter"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Node Exporter scrape is failing"
